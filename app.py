@@ -503,6 +503,7 @@ def index():
         pending_count=len(pending_tasks),
         success_count=len(success_tasks),
         expired_count=len(expired_tasks),
+        now=datetime.now(),
     )
 
 

@@ -159,7 +159,7 @@
                             </td>
                             <td>
                                 {% if task.deadline %}
-                                    <span class="badge bg-dark countdown-badge" data-deadline="{{ task.deadline.strftime('%Y-%m-%dT%H:%M:%S') }}">
+                                    <span class="badge bg-dark countdown-badge" data-remaining="{{ ((task.deadline - now).total_seconds() * 1000)|int }}">
                                         {{ t.calculating }}
                                     </span>
                                     <div class="small text-muted mt-1">
@@ -174,7 +174,7 @@
                                     <form class="complete-form"
                                           action="{{ url_for('complete_task', task_id=task.id) }}"
                                           method="POST"
-                                          data-deadline="{{ task.deadline.strftime('%Y-%m-%dT%H:%M:%S') if task.deadline else '' }}">
+                                          data-remaining="{{ ((task.deadline - now).total_seconds() * 1000)|int if task.deadline else '' }}">
                                         <button type="submit" class="btn btn-sm btn-success">{{ t.done_btn }}</button>
                                     </form>
                                     <a href="{{ url_for('edit_task', task_id=task.id) }}" class="btn btn-sm btn-outline-primary">{{ t.edit_btn }}</a>
@@ -414,8 +414,7 @@
             e.preventDefault();
             this.dataset.submitting = 'true';
 
-            const deadlineStr = this.dataset.deadline;
-            const isExpired = deadlineStr && (new Date().getTime() > new Date(deadlineStr).getTime());
+            const isExpired = this.dataset.remaining !== '' && parseInt(this.dataset.remaining, 10) <= 0;
 
             playSound(isExpired ? 'expired' : 'success');
             setTimeout(() => this.submit(), isExpired ? 950 : 600);
@@ -465,11 +464,11 @@
 
     function updateCountdowns() {
         const badges = document.querySelectorAll('.countdown-badge');
-        const now = new Date().getTime();
+        const now = Date.now();
 
         badges.forEach(badge => {
-            const deadline = new Date(badge.dataset.deadline).getTime();
-            const diff = deadline - now;
+            if (!badge.dataset.end) badge.dataset.end = now + parseInt(badge.dataset.remaining, 10);
+            const diff = parseInt(badge.dataset.end, 10) - now;
 
             if (diff <= 0) {
                 badge.textContent = I18N.timesUp;
