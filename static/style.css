@@ -1,0 +1,180 @@
+/* ====== نظام الألوان الأبيض والأسود ====== */
+:root,
+[data-bs-theme="light"] {
+    --bw-bg: #efefef;
+    --bw-surface: #ffffff;
+    --bw-surface-alt: #f5f5f5;
+    --bw-text: #111111;
+    --bw-muted: #5c5c5c;
+    --bw-border: #d0d0d0;
+    --bw-strong-border: #111111;
+    --bw-header-bg: #111111;
+    --bw-header-text: #ffffff;
+    --bw-btn-bg: #111111;
+    --bw-btn-text: #ffffff;
+    --bw-btn-hover: #333333;
+    --bw-badge-soft-bg: #e4e4e4;
+    --bw-badge-soft-text: #111111;
+    color-scheme: light;
+}
+
+[data-bs-theme="dark"] {
+    --bw-bg: #0b0b0b;
+    --bw-surface: #151515;
+    --bw-surface-alt: #1f1f1f;
+    --bw-text: #f5f5f5;
+    --bw-muted: #a3a3a3;
+    --bw-border: #2c2c2c;
+    --bw-strong-border: #444444;
+    --bw-header-bg: #000000;
+    --bw-header-text: #ffffff;
+    --bw-btn-bg: #ffffff;
+    --bw-btn-text: #000000;
+    --bw-btn-hover: #dcdcdc;
+    --bw-badge-soft-bg: #2a2a2a;
+    --bw-badge-soft-text: #f5f5f5;
+    color-scheme: dark;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--bw-bg) !important;
+    color: var(--bw-text) !important;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* الشريط العلوي دايماً أسود وأبيض */
+.navbar,
+.navbar.bg-primary {
+    background-color: #000000 !important;
+    border-bottom: 1px solid #2b2b2b;
+}
+
+/* الكروت والعناوين */
+.card {
+    background-color: var(--bw-surface) !important;
+    color: var(--bw-text) !important;
+    border: 1px solid var(--bw-border) !important;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.card-header {
+    background-color: var(--bw-header-bg) !important;
+    color: var(--bw-header-text) !important;
+    border-bottom: 1px solid var(--bw-border) !important;
+}
+
+.card-header h5,
+.card-header .text-dark {
+    color: var(--bw-header-text) !important;
+}
+
+.stat-card {
+    border-top: 3px solid var(--bw-strong-border) !important;
+    transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+/* تحويل ألوان النصوص لأبيض وأسود */
+.text-primary,
+.text-warning,
+.text-success,
+.text-danger {
+    color: var(--bw-text) !important;
+}
+
+.text-muted {
+    color: var(--bw-muted) !important;
+}
+
+.bg-light {
+    background-color: var(--bw-surface-alt) !important;
+    border-color: var(--bw-border) !important;
+}
+
+/* الجداول */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--bw-text);
+    --bs-table-border-color: var(--bw-border);
+    --bs-table-hover-bg: var(--bw-surface-alt);
+    --bs-table-hover-color: var(--bw-text);
+}
+
+.table-light {
+    --bs-table-bg: var(--bw-surface-alt);
+    --bs-table-color: var(--bw-text);
+    --bs-table-border-color: var(--bw-border);
+}
+
+/* حقول الإدخال */
+.form-control,
+.form-select {
+    background-color: var(--bw-surface-alt) !important;
+    color: var(--bw-text) !important;
+    border-color: var(--bw-border) !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--bw-text) !important;
+    box-shadow: 0 0 0 0.2rem rgba(128, 128, 128, 0.25) !important;
+}
+
+/* الأزرار بالأبيض والأسود */
+.btn-primary,
+.btn-success {
+    background-color: var(--bw-btn-bg) !important;
+    border-color: var(--bw-btn-bg) !important;
+    color: var(--bw-btn-text) !important;
+}
+
+.btn-primary:hover,
+.btn-success:hover {
+    background-color: var(--bw-btn-hover) !important;
+    border-color: var(--bw-btn-hover) !important;
+    color: var(--bw-btn-text) !important;
+}
+
+.btn-outline-primary,
+.btn-outline-danger,
+.btn-outline-secondary {
+    color: var(--bw-text) !important;
+    border-color: var(--bw-strong-border) !important;
+    background-color: transparent !important;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-danger:hover,
+.btn-outline-secondary:hover,
+.btn-check:checked + .btn-outline-primary {
+    background-color: var(--bw-btn-bg) !important;
+    border-color: var(--bw-btn-bg) !important;
+    color: var(--bw-btn-text) !important;
+}
+
+/* البادجات (الحالة والأولوية والعداد) */
+.badge.bg-dark,
+.badge.bg-success,
+.badge.bg-danger {
+    background-color: var(--bw-btn-bg) !important;
+    color: var(--bw-btn-text) !important;
+    border: 1px solid var(--bw-btn-bg);
+}
+
+.badge.bg-warning,
+.badge.bg-info,
+.badge.bg-secondary {
+    background-color: var(--bw-badge-soft-bg) !important;
+    color: var(--bw-badge-soft-text) !important;
+    border: 1px solid var(--bw-border);
+}
+
+.task-done .task-title {
+    text-decoration: line-through;
+    color: var(--bw-muted);
+}
